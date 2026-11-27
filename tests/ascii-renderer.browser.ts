@@ -1,7 +1,7 @@
 import { AsciiRenderer } from '../src/effects/ascii-renderer';
 import { renderModes } from '../src/effects/ascii-types';
 import type { AsciiParameters, BlurType, EffectName } from '../src/effects/ascii-types';
-import { vignetteBloomParameters, vignetteBloomSource } from '../src/effects/vignette-bloom';
+import { vignetteBloomParameters } from '../src/effects/vignette-bloom';
 
 const output = document.querySelector<HTMLPreElement>('#results')!;
 let passed = 0, failed = 0;
@@ -80,7 +80,12 @@ try {
     await renderer.prepareMask(); renderer.resize(128, 96); renderer.render();
     check(`máscara ${invert ? 'invertida conserva efecto' : 'blanca revela foto'}`, hash(canvas) === (invert ? baselineHash : hash(source))); renderer.dispose();
   }
-  const image = new Image(); image.src = vignetteBloomSource; await image.decode();
+  // Imagen sintética (degradado + círculo): el arnés no depende de ninguna foto de terceros.
+  const sample = document.createElement('canvas'); sample.width = 640; sample.height = 400;
+  const g = sample.getContext('2d')!, grad = g.createLinearGradient(0, 0, 640, 400);
+  grad.addColorStop(0, '#0b1d3a'); grad.addColorStop(1, '#f0b35a'); g.fillStyle = grad; g.fillRect(0, 0, 640, 400);
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(320, 200, 120, 0, Math.PI * 2); g.fill();
+  const image = new Image(); image.src = sample.toDataURL('image/png'); await image.decode();
   const preview = document.querySelector<HTMLCanvasElement>('#preview')!;
   const renderer = new AsciiRenderer(preview, image, image.naturalWidth, image.naturalHeight, vignetteBloomParameters);
   renderer.resize(960, 540);

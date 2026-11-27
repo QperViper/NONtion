@@ -1,7 +1,8 @@
 {
   "name": "nontion",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -31,19 +32,11 @@
     "@fullcalendar/list": "6.1.22",
     "@fullcalendar/react": "6.1.22",
     "@fullcalendar/timegrid": "6.1.22",
-    "@gsap/react": "^2.1.2",
     "@tailwindcss/vite": "^4.3.3",
-    "@tiptap/core": "2.4.0",
-    "@tiptap/extension-highlight": "2.4.0",
-    "@tiptap/pm": "2.4.0",
-    "@tiptap/react": "2.4.0",
     "@tldraw/assets": "5.5.2",
     "@tldraw/tldraw": "^5.5.2",
-    "aos": "^2.3.4",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "framer-motion": "^13.4.4",
-    "gsap": "^3.15.0",
     "lucide-react": "^1.48.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
@@ -55,7 +48,6 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
-    "@types/aos": "^3.0.8",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",

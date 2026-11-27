@@ -2,7 +2,7 @@
 
 Reconstrucción Canvas2D de la especificación proporcionada por el usuario, basada en [la receta Vignette Bloom de Serafim](https://21st.dev/community/ascii/vignette-bloom-e05cb032-35be-4bcd-999b-cbf5b1588bac).
 
-El JSON de `vignette-bloom.preset.json` conserva todos los valores recibidos. La foto local es una copia sin modificar de `https://21st.dev/ascii-editor/demos/generated/ref-008.webp` (SHA-256: `1d76928614002eedfee38bf52a15089429f3e11d0eae5b5bc711a46dfec7bdeb`). No se utiliza el TSX privado ni se presenta esta implementación como código original de 21st.dev. El prompt no proporciona fórmulas exactas de movimiento, bloom, densidad, bordes o primitivas, por lo que no garantiza equivalencia píxel a píxel con su motor interno.
+El JSON de `vignette-bloom.preset.json` conserva todos los valores recibidos. **No se distribuye ninguna foto:** el efecto se dibuja sobre la imagen de fondo que elige cada usuario en Apariencia (si no tiene una, se le pide al activar el efecto). No se utiliza el TSX privado ni se presenta esta implementación como código original de 21st.dev. El prompt no proporciona fórmulas exactas de movimiento, bloom, densidad, bordes o primitivas, por lo que no garantiza equivalencia píxel a píxel con su motor interno.
 
 ## Motor
 

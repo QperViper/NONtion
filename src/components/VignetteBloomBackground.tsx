@@ -1,13 +1,15 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { AsciiRenderer } from '../effects/ascii-renderer';
-import { vignetteBloomParameters, vignetteBloomSource } from '../effects/vignette-bloom';
+import { vignetteBloomParameters } from '../effects/vignette-bloom';
 
-export default function VignetteBloomBackground({ paused = false, className = '', onError }: {
-  paused?: boolean; className?: string; onError?: (message: string) => void;
+/** Mosaico animado sobre la foto que elige el usuario (`src`, normalmente su imagen de fondo). Sin foto no dibuja nada. */
+export default function VignetteBloomBackground({ src, paused = false, className = '', onError }: {
+  src: string | null; paused?: boolean; className?: string; onError?: (message: string) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reportError = useEffectEvent((message: string) => onError?.(message));
   useEffect(() => {
+    if (!src) return;
     const canvas = canvasRef.current!;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let renderer: AsciiRenderer | null = null, frame = 0, resizeFrame = 0;
@@ -45,7 +47,10 @@ export default function VignetteBloomBackground({ paused = false, className = ''
     intersection.observe(canvas);
     document.addEventListener('visibilitychange', reconcile);
     media.addEventListener('change', reconcile); window.addEventListener('resize', scheduleResize);
-    const photo = new Image(); photo.decoding = 'async'; photo.src = vignetteBloomSource;
+    const photo = new Image(); photo.decoding = 'async';
+    // Las URL externas solo sirven si su servidor permite leer los píxeles (CORS); las subidas a nontion siempre.
+    if (/^https?:/i.test(src)) photo.crossOrigin = 'anonymous';
+    photo.src = src;
     void photo.decode().then(async () => {
       if (disposed) return;
       const instance = new AsciiRenderer(canvas, photo, photo.naturalWidth, photo.naturalHeight, vignetteBloomParameters);
@@ -53,7 +58,7 @@ export default function VignetteBloomBackground({ paused = false, className = ''
       if (disposed) { instance.dispose(); return; }
       renderer = instance; resize(); reconcile();
     }).catch(() => {
-      if (!disposed) reportError('No se pudo cargar la foto de Vignette Bloom. Revisa los archivos de la aplicación.');
+      if (!disposed) reportError('No se pudo usar esa foto en Vignette Bloom. Sube una imagen desde Apariencia (las URL de otros sitios a veces no lo permiten).');
     });
     return () => {
       disposed = true; cancelAnimationFrame(frame); cancelAnimationFrame(resizeFrame);
@@ -61,6 +66,6 @@ export default function VignetteBloomBackground({ paused = false, className = ''
       document.removeEventListener('visibilitychange', reconcile); media.removeEventListener('change', reconcile);
       window.removeEventListener('resize', scheduleResize); renderer?.dispose();
     };
-  }, [paused]);
+  }, [paused, src]);
   return <canvas ref={canvasRef} className={className} aria-hidden="true" data-effect="vignette-bloom" />;
 }

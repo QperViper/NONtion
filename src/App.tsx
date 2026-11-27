@@ -69,7 +69,7 @@ function Shell() {
   if(!loaded)return <div className="startup"><div className="glass-modal p-8 max-w-md"><h1 className="text-2xl font-semibold mb-3">Espacio de Nicolás</h1><p className="text-neutral-400" role="status">{loadError||'Conectando con tu espacio…'}</p>{loadError&&<button className="soft-button mt-5" disabled={loading} onClick={()=>{void useAppStore.getState().fetchInitialData();}}>Reintentar conexión</button>}</div></div>;
   return <div className={`app-shell${focus?' board-focus':''}`} style={{backgroundColor:theme}}>
     {backgroundEffect === 'vignette-bloom'
-      ? <VignetteBloomBackground className="ascii-workspace-background" paused={pauseAnimations} onError={message=>useAppStore.getState().setError(message)}/>
+      ? <VignetteBloomBackground src={image} className="ascii-workspace-background" paused={pauseAnimations} onError={message=>useAppStore.getState().setError(message)}/>
       : image&&<ImageAsset src={image} className="workspace-background" style={{filter:`blur(${blur}px) brightness(${brightness}%)`}}/>}
     <div className="workspace-layout"><Sidebar onOpenSettings={()=>setSettings(true)} onOpenTrash={()=>setTrash(true)}/><div className="workspace-main">
       <div className="workspace-toolbar">
