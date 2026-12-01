@@ -1,4 +1,4 @@
-# Espacio de Nicolás · nontion
+NONtion
 
 Espacio personal local para escribir con BlockNote, dibujar con Tldraw y conectar texto con páginas o pizarras. React + Vite + Tailwind, Zustand como entrada de la interfaz a la API y Express. **Local-first:** los datos viven en un archivo (`backend/data/local_db.json`) y se sincronizan con Supabase cuando hay internet. No requiere PostgreSQL.
 
